@@ -1,13 +1,17 @@
-# Movie Recommendation System
+# Assignment 20 - Building & Deploying a Recommendation System (Movie Recommender)
+
+Name: Shubham Patel
 
 A content-based movie recommendation system. The user selects a movie, and the app shows the most similar movies based on their descriptions, genres and keywords. It is built with Python, pandas, scikit-learn and Streamlit, and deployed on Render.
 
-**Live app:** https://your-service-name.onrender.com
+**Live app:** https://genai-task20-shubhampatel-movie.onrender.com
+
+**GitHub repository:** https://github.com/patel-b-shubham/GenAI-Task20-ShubhamPatel-Movie-Recommender
 
 ## Dataset
 
 - **Name:** TMDB 5000 Movie Dataset (`tmdb_5000_movies.csv`)
-- **Kaggle link:** https://www.kaggle.com/tmdb/tmdb-movie-metadata
+- **Kaggle link:** https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata
 - **Content:** 4,803 movies (4,800 after removing 3 duplicate titles) with columns such as `title`, `overview`, `genres` and `keywords`
 - **Item identifier:** `title`
 - **Text features used:** `overview`, `genres` and `keywords`
@@ -47,7 +51,9 @@ streamlit run app.py
 ```
 3. Open `http://localhost:8501` in your browser if it does not open automatically.
 
-If `movies_clean.csv` is missing, run the notebook from the top first. Task 2 of the notebook creates it.
+To run the notebook, open it in VS Code (or run `jupyter notebook recommendation_system_assignment.ipynb`) and run all cells. Task 2 of the notebook creates `movies_clean.csv`, which the app loads.
+
+Keep `tmdb_5000_movies.csv` and `movies_clean.csv` in the same folder as the notebook and `app.py`.
 
 ## Example results
 
@@ -68,7 +74,6 @@ The app runs as a Render **Web Service** connected to this GitHub repository.
 
 - **Build command:** `pip install -r requirements.txt`
 - **Start command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
-- **Environment variable:** `PYTHON_VERSION` (set to the Python version used locally)
 - **Instance type:** Free (the app may take about a minute to wake up after a period without visitors)
 
 ## Tech stack
