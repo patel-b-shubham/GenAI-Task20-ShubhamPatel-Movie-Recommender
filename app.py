@@ -10,7 +10,11 @@ st.set_page_config(page_title="Movie Recommender")
 @st.cache_resource
 def load_data():
     movies = pd.read_csv("movies_clean.csv")
+
+    # Fill the blanks (empty cells are read as NaN), so "nan" is never shown on the page
     movies["clean_text"] = movies["clean_text"].fillna("")
+    movies["genres_text"] = movies["genres_text"].fillna("")
+    movies["overview"] = movies["overview"].fillna("")
 
     vectorizer = TfidfVectorizer(max_features=5000, ngram_range=(1, 2))
     tfidf_matrix = vectorizer.fit_transform(movies["clean_text"])
@@ -61,6 +65,9 @@ if st.button("Recommend"):
         # Display the recommended items clearly
         st.subheader("Because you selected: " + selected_movie)
         for _, row in recommendations.iterrows():
+            genres = row["genres_text"] if row["genres_text"] != "" else "Not available"
+            overview = row["overview"] if row["overview"] != "" else "No description available."
+
             st.markdown("**" + row["title"] + "**  (similarity: " + str(round(row["similarity"] * 100)) + "%)")
-            st.caption("Genres: " + str(row["genres_text"]))
-            st.write(str(row["overview"]))
+            st.caption("Genres: " + genres)
+            st.write(overview)
